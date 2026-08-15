@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-08-15T01:55:37.963Z",
+  "appUrl": "http://localhost:5173",
+  "users": {
+    "ventas": "ventas",
+    "logistica": "logistica"
+  },
+  "academicMessage": "Stock confirmado para pedido ECO-2026-001",
+  "academicResponse": "Logística confirma alistamiento del pedido ECO-2026-001",
+  "screenshots": [
+    "01-login-ventas.png",
+    "02-login-logistica.png",
+    "03-chat-ventas-mensaje-enviado.png",
+    "04-chat-logistica-mensaje-recibido.png",
+    "05-respuesta-logistica-recibida-ventas.png",
+    "06-historial-ultimos-10.png"
+  ],
+  "historyCount": 10,
+  "expectedHistory": [
+    "Historial de coordinación 01 · pedido ECO-2026-001",
+    "Historial de coordinación 02 · pedido ECO-2026-001",
+    "Historial de coordinación 03 · pedido ECO-2026-001",
+    "Historial de coordinación 04 · pedido ECO-2026-001",
+    "Historial de coordinación 05 · pedido ECO-2026-001",
+    "Historial de coordinación 06 · pedido ECO-2026-001",
+    "Historial de coordinación 07 · pedido ECO-2026-001",
+    "Historial de coordinación 08 · pedido ECO-2026-001",
+    "Historial de coordinación 09 · pedido ECO-2026-001",
+    "Historial de coordinación 10 · pedido ECO-2026-001"
+  ],
+  "visibleHistory": [
+    "Historial de coordinación 01 · pedido ECO-2026-001",
+    "Historial de coordinación 02 · pedido ECO-2026-001",
+    "Historial de coordinación 03 · pedido ECO-2026-001",
+    "Historial de coordinación 04 · pedido ECO-2026-001",
+    "Historial de coordinación 05 · pedido ECO-2026-001",
+    "Historial de coordinación 06 · pedido ECO-2026-001",
+    "Historial de coordinación 07 · pedido ECO-2026-001",
+    "Historial de coordinación 08 · pedido ECO-2026-001",
+    "Historial de coordinación 09 · pedido ECO-2026-001",
+    "Historial de coordinación 10 · pedido ECO-2026-001"
+  ],
+  "assertions": {
+    "ventasAuthenticated": true,
+    "logisticaAuthenticated": true,
+    "ventasMessageReceivedByLogistica": true,
+    "logisticaResponseReceivedByVentas": true,
+    "exactlyTenAfterReconnect": true,
+    "historyMatchesLatestTen": true
+  }
+}

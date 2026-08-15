@@ -1,0 +1,149 @@
+
+> ecohome-chat-unidad-2@1.0.0 dev:backend
+> npm run dev --prefix backend
+
+
+> ecohome-chat-backend@1.0.0 dev
+> node --watch src/server.js
+
+[http] EcoHome API escuchando en http://localhost:3000
+[socket] Socket.IO integrado en http://localhost:3000
+[socket] usuario conectado: ventas (socket hT2EFCn5KxfiD4cAAAAC)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] usuario conectado: logistica (socket yoj-3Bp9dI0zsizvAAAF)
+[socket] historial enviado a logistica: 10 mensaje(s)
+[socket] new-message persistido y emitido: ventas -> 25
+[socket] new-message persistido y emitido: logistica -> 26
+[socket] new-message persistido y emitido: ventas -> 27
+[socket] new-message persistido y emitido: ventas -> 28
+[socket] new-message persistido y emitido: ventas -> 29
+[socket] new-message persistido y emitido: ventas -> 30
+[socket] new-message persistido y emitido: ventas -> 31
+[socket] new-message persistido y emitido: ventas -> 32
+[socket] new-message persistido y emitido: ventas -> 33
+[socket] new-message persistido y emitido: ventas -> 34
+[socket] new-message persistido y emitido: ventas -> 35
+[socket] new-message persistido y emitido: ventas -> 36
+[socket] usuario desconectado: logistica (transport close)
+[socket] usuario conectado: logistica (socket 5o-Se1g6KqIP3UX2AAAI)
+[socket] historial enviado a logistica: 10 mensaje(s)
+[socket] usuario desconectado: ventas (transport close)
+[socket] usuario desconectado: logistica (transport close)
+[socket] usuario conectado: logistica (socket 2nmFCTnmv66hzwdgAAAN)
+[socket] usuario conectado: ventas (socket Ae0qPZ1ea-XChluHAAAO)
+[socket] historial enviado a logistica: 10 mensaje(s)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] new-message persistido y emitido: ventas -> 37
+[socket] new-message persistido y emitido: logistica -> 38
+[socket] new-message persistido y emitido: ventas -> 39
+[socket] usuario desconectado: ventas (transport close)
+[socket] usuario desconectado: logistica (transport close)
+[socket] usuario conectado: logistica (socket ncPHXvd-JmsGf_jOAAAT)
+[socket] usuario conectado: ventas (socket pT3lu9Iwt24mzIQHAAAU)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] historial enviado a logistica: 10 mensaje(s)
+[socket] new-message persistido y emitido: ventas -> 40
+[socket] new-message persistido y emitido: logistica -> 41
+[socket] new-message persistido y emitido: ventas -> 42
+[socket] usuario desconectado: ventas (transport close)
+[socket] usuario desconectado: logistica (transport close)
+[socket] usuario conectado: ventas (socket vyw_BmJAjYeU8-gyAAAX)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] usuario conectado: logistica (socket VU0E1gc0RRjKtZwuAAAa)
+[socket] historial enviado a logistica: 10 mensaje(s)
+[socket] new-message persistido y emitido: ventas -> 43
+[socket] new-message persistido y emitido: logistica -> 44
+[socket] new-message persistido y emitido: ventas -> 45
+[socket] usuario desconectado: ventas (transport close)
+[socket] usuario desconectado: logistica (transport close)
+[socket] usuario conectado: ventas (socket j6XWoMb6y8edWzVeAAAf)
+[socket] usuario conectado: logistica (socket vKUVHMnoYqu8AEVbAAAg)
+[socket] historial enviado a logistica: 10 mensaje(s)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] new-message persistido y emitido: ventas -> 46
+[socket] new-message persistido y emitido: logistica -> 47
+[socket] usuario conectado: ventas (socket r4gvZPG5LPRu1tikAAAi)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] usuario desconectado: ventas (transport close)
+[socket] usuario desconectado: logistica (transport close)
+[socket] usuario conectado: ventas (socket lQOd-SJIoBmuktBaAAAn)
+[socket] usuario conectado: logistica (socket 8HWtT15UEWUNYy1AAAAo)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] historial enviado a logistica: 10 mensaje(s)
+[socket] new-message persistido y emitido: ventas -> 48
+[socket] new-message persistido y emitido: logistica -> 49
+[socket] usuario conectado: ventas (socket 6B8MB6r32MVBAI9oAAAq)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] new-message persistido y emitido: ventas -> 50
+[socket] new-message persistido y emitido: ventas -> 51
+[socket] new-message persistido y emitido: ventas -> 52
+[socket] new-message persistido y emitido: ventas -> 53
+[socket] new-message persistido y emitido: ventas -> 54
+[socket] new-message persistido y emitido: ventas -> 55
+[socket] new-message persistido y emitido: ventas -> 56
+[socket] new-message persistido y emitido: ventas -> 57
+[socket] new-message persistido y emitido: ventas -> 58
+[socket] new-message persistido y emitido: ventas -> 59
+[socket] usuario desconectado: ventas (client namespace disconnect)
+[socket] usuario desconectado: logistica (transport close)
+[socket] usuario conectado: logistica (socket iZORL05gCUfXEE0pAAAt)
+[socket] historial enviado a logistica: 10 mensaje(s)
+[socket] usuario desconectado: ventas (transport close)
+[socket] usuario desconectado: logistica (transport close)
+[socket] usuario conectado: ventas (socket TvBnU76ibG8dkcsrAAAw)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] usuario conectado: logistica (socket 8s4qTwIQhoZO8MSBAAAx)
+[socket] historial enviado a logistica: 10 mensaje(s)
+[socket] new-message persistido y emitido: ventas -> 60
+[socket] new-message persistido y emitido: ventas -> 61
+[socket] new-message persistido y emitido: ventas -> 62
+[socket] new-message persistido y emitido: ventas -> 63
+[socket] new-message persistido y emitido: ventas -> 64
+[socket] new-message persistido y emitido: ventas -> 65
+[socket] new-message persistido y emitido: ventas -> 66
+[socket] new-message persistido y emitido: ventas -> 67
+[socket] new-message persistido y emitido: ventas -> 68
+[socket] new-message persistido y emitido: ventas -> 69
+[socket] new-message persistido y emitido: ventas -> 70
+[socket] new-message persistido y emitido: ventas -> 71
+[socket] usuario desconectado: ventas (client namespace disconnect)
+[socket] usuario desconectado: logistica (client namespace disconnect)
+[socket] usuario conectado: logistica (socket Q3Sk2n0jP6HOxyj7AAAz)
+[socket] historial enviado a logistica: 10 mensaje(s)
+[socket] usuario desconectado: logistica (client namespace disconnect)
+[socket] usuario conectado: ventas (socket ItUemk0-Je0PQPw3AAA3)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] new-message persistido y emitido: ventas -> 72
+[socket] new-message persistido y emitido: ventas -> 73
+[socket] new-message persistido y emitido: ventas -> 74
+[socket] new-message persistido y emitido: ventas -> 75
+[socket] new-message persistido y emitido: ventas -> 76
+[socket] new-message persistido y emitido: ventas -> 77
+[socket] new-message persistido y emitido: ventas -> 78
+[socket] new-message persistido y emitido: ventas -> 79
+[socket] new-message persistido y emitido: ventas -> 80
+[socket] new-message persistido y emitido: ventas -> 81
+[socket] new-message persistido y emitido: ventas -> 82
+[socket] new-message persistido y emitido: ventas -> 83
+[socket] usuario desconectado: ventas (client namespace disconnect)
+[socket] usuario conectado: ventas (socket rReUK8h0xkoZh2lOAAA5)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] usuario desconectado: ventas (client namespace disconnect)
+
+> ecohome-chat-unidad-2@1.0.0 dev:backend
+> npm run dev --prefix backend
+
+
+> ecohome-chat-backend@1.0.0 dev
+> node --watch src/server.js
+
+[http] EcoHome API escuchando en http://localhost:3000
+[socket] Socket.IO integrado en http://localhost:3000
+[socket] usuario conectado: ventas (socket kZTHY34YMR6DE9UqAAAB)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] usuario conectado: ventas (socket sqM4ueZN9rAsmCaIAAAD)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] usuario desconectado: ventas (client namespace disconnect)
+[socket] usuario conectado: ventas (socket ofzhjoVVVLUPrdg9AAAG)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] usuario desconectado: ventas (transport close)

@@ -1,0 +1,24 @@
+{
+  "name": "ecohome-chat-unidad-2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Caso práctico Unidad 2: chat interno React, Express, PostgreSQL, JWT y Socket.IO",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "db:init": "npm run db:init --prefix backend",
+    "test:e2e": "npm run test:e2e --prefix backend",
+    "test:playwright": "node scripts/playwright-evidence.mjs",
+    "test:last10": "node backend/scripts/validate-last-ten.mjs",
+    "verify:restart": "node backend/scripts/verify-after-restart.mjs",
+    "test:restart-screenshot": "node scripts/restart-history-screenshot.mjs",
+    "build": "npm run build --prefix frontend"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1",
+    "socket.io-client": "^4.8.3"
+  }
+}

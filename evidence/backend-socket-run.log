@@ -1,0 +1,31 @@
+
+> ecohome-chat-unidad-2@1.0.0 dev:backend
+> npm run dev --prefix backend
+
+
+> ecohome-chat-backend@1.0.0 dev
+> node --watch src/server.js
+
+[http] EcoHome API escuchando en http://localhost:3000
+[socket] Socket.IO integrado en http://localhost:3000
+[socket] usuario conectado: ventas (socket TRbe95K3k6JtA2WiAAAC)
+[socket] historial enviado a ventas: 10 mensaje(s)
+[socket] usuario conectado: logistica (socket Atjg_OOH2f1hzhq8AAAD)
+[socket] historial enviado a logistica: 10 mensaje(s)
+[socket] new-message persistido y emitido: ventas -> 13
+[socket] new-message persistido y emitido: ventas -> 14
+[socket] new-message persistido y emitido: ventas -> 15
+[socket] new-message persistido y emitido: ventas -> 16
+[socket] new-message persistido y emitido: ventas -> 17
+[socket] new-message persistido y emitido: ventas -> 18
+[socket] new-message persistido y emitido: ventas -> 19
+[socket] new-message persistido y emitido: ventas -> 20
+[socket] new-message persistido y emitido: ventas -> 21
+[socket] new-message persistido y emitido: ventas -> 22
+[socket] new-message persistido y emitido: ventas -> 23
+[socket] new-message persistido y emitido: ventas -> 24
+[socket] usuario desconectado: ventas (client namespace disconnect)
+[socket] usuario desconectado: logistica (client namespace disconnect)
+[socket] usuario conectado: logistica (socket mWrEfS3v-XUfTxAnAAAF)
+[socket] historial enviado a logistica: 10 mensaje(s)
+[socket] usuario desconectado: logistica (client namespace disconnect)

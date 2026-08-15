@@ -1,0 +1,66 @@
+EVIDENCIA 11 · PRUEBAS AUTOMATIZADAS Y VERIFICACIÓN FINAL
+Fecha de las ejecuciones registradas: 2026-08-15 (UTC)
+Proyecto: EcoHome Store · Caso Práctico Unidad 2
+
+Resumen exacto:
+- suites de verificación: 10
+- suites pasaron: 10
+- suites fallaron: 0
+- comprobaciones atómicas: 30
+- comprobaciones atómicas pasaron: 30
+- comprobaciones atómicas fallaron: 0
+
+1. Sintaxis backend y scripts de prueba — PASÓ
+   node --check backend/src/server.js
+   node --check backend/scripts/e2e.mjs
+   node --check backend/scripts/validate-last-ten.mjs
+   node --check backend/scripts/verify-after-restart.mjs
+   node --check scripts/playwright-evidence.mjs
+   node --check scripts/restart-history-screenshot.mjs
+   Resultado: todos los comandos terminaron con código 0.
+
+2. Backend + Socket.IO — PASÓ
+   npm run test:e2e
+   Resultado real: usuarios en paralelo ventas/logistica; historial inicial 10 y 10; 12 mensajes enviados; 12 recibidos por ambos; reconexión devolvió los mensajes e2e-paralelo-03 a e2e-paralelo-12; JWT inválido rechazado.
+   Aserciones: twoClientsConnected=true, everyMessageBroadcastToBoth=true, reconnectReturnsLastTen=true, apiReturnsPersistedLastTen=true, invalidJwtRejected=true.
+   Salida detallada: evidencias/e2e-results.json
+
+3. Últimos 10 mensajes — PASÓ
+   npm run test:last10
+   Resultado real: 12 mensajes controlados almacenados; se entregaron exactamente 10; los mensajes 01 y 02 quedaron fuera; el orden cronológico fue true.
+   Aserciones: atLeastTwelveStoredForControlledTest=true, exactlyTenInitialMessages=true, latestTenOnly=true, twoOldestExcluded=true, naturalChronologicalOrder=true.
+   Salida completa: evidencias/10-validacion-ultimos-10.txt
+
+4. Persistencia después del reinicio — PASÓ
+   npm run verify:restart
+   Resultado real: 83 mensajes antes del reinicio; Node/Express se detuvo con SIGINT; PostgreSQL permaneció activo; login posterior correcto; API devolvió 50 filas; los dos mensajes académicos siguieron disponibles; Socket.IO entregó 10 mensajes iniciales.
+   Aserciones: loginAfterRestart=true, persistedMessagesStillAvailable=true, historyLoadedAfterRestart=true.
+
+5. Evidencias visuales E2E — PASÓ
+   npm run test:playwright
+   Resultado real: dos contextos independientes autenticados como Ventas y Logística; Ventas envió “Stock confirmado para pedido ECO-2026-001”; Logística recibió sin recarga y respondió “Logística confirma alistamiento del pedido ECO-2026-001”; Ventas recibió la respuesta sin recarga; historial visible exacto de 10.
+   Aserciones: ventasAuthenticated=true, logisticaAuthenticated=true, ventasMessageReceivedByLogistica=true, logisticaResponseReceivedByVentas=true, exactlyTenAfterReconnect=true, historyMatchesLatestTen=true.
+   Se generaron las capturas 01 a 06.
+
+6. Captura después del reinicio — PASÓ
+   npm run test:restart-screenshot
+   Resultado: evidencias/09-historial-despues-reinicio.png generada desde la aplicación real; usuario ventas autenticado y 10 mensajes de historial visibles.
+
+7. Build frontend — PASÓ
+   npm run build
+   Resultado real: Vite v6.4.3; 60 módulos transformados; bundle de producción generado correctamente.
+
+8. PostgreSQL — PASÓ
+   Consulta de conteo: SELECT count(*) AS mensajes_postgresql FROM messages;
+   Resultado real al cierre: 83 mensajes.
+   Consulta detallada completa: evidencias/07-persistencia-postgresql.txt.
+
+9. Estado HTTP — PASÓ
+   curl -i -sS http://localhost:3000/health
+   Resultado real: HTTP/1.1 200 OK; {"status":"ok","service":"ecohome-chat-api"}.
+
+10. Integridad del diff — PASÓ
+    git diff --check
+    Resultado real: código de salida 0, sin errores.
+
+La inspección visual confirmó que las capturas no están en blanco, muestran el usuario correcto, muestran los mensajes esperados y corresponden a la ejecución real registrada en evidencias/playwright-results.json.

@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-08-15T01:55:55.675Z",
+  "baseUrl": "http://localhost:3000",
+  "usersInParallel": [
+    "ventas",
+    "logistica"
+  ],
+  "initialHistoryLengths": [
+    10,
+    10
+  ],
+  "messagesSent": 12,
+  "messagesReceivedByBoth": 12,
+  "expectedLastTen": [
+    "e2e-paralelo-03",
+    "e2e-paralelo-04",
+    "e2e-paralelo-05",
+    "e2e-paralelo-06",
+    "e2e-paralelo-07",
+    "e2e-paralelo-08",
+    "e2e-paralelo-09",
+    "e2e-paralelo-10",
+    "e2e-paralelo-11",
+    "e2e-paralelo-12"
+  ],
+  "reconnectHistoryLastTen": [
+    "e2e-paralelo-03",
+    "e2e-paralelo-04",
+    "e2e-paralelo-05",
+    "e2e-paralelo-06",
+    "e2e-paralelo-07",
+    "e2e-paralelo-08",
+    "e2e-paralelo-09",
+    "e2e-paralelo-10",
+    "e2e-paralelo-11",
+    "e2e-paralelo-12"
+  ],
+  "apiLastTen": [
+    "e2e-paralelo-03",
+    "e2e-paralelo-04",
+    "e2e-paralelo-05",
+    "e2e-paralelo-06",
+    "e2e-paralelo-07",
+    "e2e-paralelo-08",
+    "e2e-paralelo-09",
+    "e2e-paralelo-10",
+    "e2e-paralelo-11",
+    "e2e-paralelo-12"
+  ],
+  "jwtRejected": "No autorizado: JWT invalido o ausente",
+  "assertions": {
+    "twoClientsConnected": true,
+    "everyMessageBroadcastToBoth": true,
+    "reconnectReturnsLastTen": true,
+    "apiReturnsPersistedLastTen": true,
+    "invalidJwtRejected": true
+  }
+}

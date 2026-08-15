@@ -1,0 +1,53 @@
+EVIDENCIA 08 · PERSISTENCIA DESPUÉS DEL REINICIO DEL BACKEND
+Procedimiento: se verifica PostgreSQL, se detiene únicamente Node/Express, se vuelve a iniciar el backend y se conecta nuevamente el usuario ventas.
+El volumen PostgreSQL ecohome_postgres_data no se reinicia ni se elimina.
+
+[ANTES DEL REINICIO]
+SELECT count(*) AS mensajes_antes_del_reinicio FROM messages;
+ mensajes_antes_del_reinicio 
+-----------------------------
+                          83
+(1 row)
+
+
+[2026-08-15T01:56:50Z] Node/Express detenido con SIGINT; PostgreSQL permaneció activo.
+
+[DESPUÉS DEL REINICIO]
+
+> ecohome-chat-unidad-2@1.0.0 verify:restart
+> node backend/scripts/verify-after-restart.mjs
+
+{
+  "timestamp": "2026-08-15T01:57:05.851Z",
+  "procedure": "Backend detenido y vuelto a iniciar sin reiniciar ni eliminar el volumen PostgreSQL",
+  "authenticatedUser": "ventas",
+  "persistedRowsReturnedByApi": 50,
+  "persistedAcademicMessagesStillAvailable": [
+    {
+      "text": "Stock confirmado para pedido ECO-2026-001",
+      "found": true
+    },
+    {
+      "text": "Logística confirma alistamiento del pedido ECO-2026-001",
+      "found": true
+    }
+  ],
+  "historyRowsDeliveredAfterRestart": 10,
+  "historyTexts": [
+    "Validación últimos 10 · mensaje 03",
+    "Validación últimos 10 · mensaje 04",
+    "Validación últimos 10 · mensaje 05",
+    "Validación últimos 10 · mensaje 06",
+    "Validación últimos 10 · mensaje 07",
+    "Validación últimos 10 · mensaje 08",
+    "Validación últimos 10 · mensaje 09",
+    "Validación últimos 10 · mensaje 10",
+    "Validación últimos 10 · mensaje 11",
+    "Validación últimos 10 · mensaje 12"
+  ],
+  "assertions": {
+    "loginAfterRestart": true,
+    "persistedMessagesStillAvailable": true,
+    "historyLoadedAfterRestart": true
+  }
+}

@@ -1,0 +1,25 @@
+SELECT m.id, u.username AS usuario, m.text, m.created_at FROM messages AS m JOIN users AS u ON u.id = m.user_id ORDER BY m.created_at DESC, m.id DESC LIMIT 20;
+ id | usuario |                text                |          created_at           
+----+---------+------------------------------------+-------------------------------
+ 83 | ventas  | Validación últimos 10 · mensaje 12 | 2026-08-15 01:56:02.557177+00
+ 82 | ventas  | Validación últimos 10 · mensaje 11 | 2026-08-15 01:56:02.555741+00
+ 81 | ventas  | Validación últimos 10 · mensaje 10 | 2026-08-15 01:56:02.554603+00
+ 80 | ventas  | Validación últimos 10 · mensaje 09 | 2026-08-15 01:56:02.55364+00
+ 79 | ventas  | Validación últimos 10 · mensaje 08 | 2026-08-15 01:56:02.552594+00
+ 78 | ventas  | Validación últimos 10 · mensaje 07 | 2026-08-15 01:56:02.551487+00
+ 77 | ventas  | Validación últimos 10 · mensaje 06 | 2026-08-15 01:56:02.550436+00
+ 76 | ventas  | Validación últimos 10 · mensaje 05 | 2026-08-15 01:56:02.549167+00
+ 75 | ventas  | Validación últimos 10 · mensaje 04 | 2026-08-15 01:56:02.547667+00
+ 74 | ventas  | Validación últimos 10 · mensaje 03 | 2026-08-15 01:56:02.546281+00
+ 73 | ventas  | Validación últimos 10 · mensaje 02 | 2026-08-15 01:56:02.544735+00
+ 72 | ventas  | Validación últimos 10 · mensaje 01 | 2026-08-15 01:56:02.542971+00
+ 71 | ventas  | e2e-paralelo-12                    | 2026-08-15 01:55:55.665741+00
+ 70 | ventas  | e2e-paralelo-11                    | 2026-08-15 01:55:55.664887+00
+ 69 | ventas  | e2e-paralelo-10                    | 2026-08-15 01:55:55.663892+00
+ 68 | ventas  | e2e-paralelo-09                    | 2026-08-15 01:55:55.66292+00
+ 67 | ventas  | e2e-paralelo-08                    | 2026-08-15 01:55:55.662009+00
+ 66 | ventas  | e2e-paralelo-07                    | 2026-08-15 01:55:55.660857+00
+ 65 | ventas  | e2e-paralelo-06                    | 2026-08-15 01:55:55.659702+00
+ 64 | ventas  | e2e-paralelo-05                    | 2026-08-15 01:55:55.658655+00
+(20 rows)
+
