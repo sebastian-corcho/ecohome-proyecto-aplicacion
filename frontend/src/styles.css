@@ -97,6 +97,40 @@ button { cursor: pointer; }
 .user-strip strong { color: #4b5e51; }
 .toast-error { position: fixed; right: 20px; bottom: 20px; border: 1px solid #efb5a8; border-radius: 9px; padding: 12px 14px; background: #fff1ed; color: #a34838; font-size: 11px; box-shadow: 0 8px 25px #63221418; }
 .toast-error span { margin-left: 15px; font-size: 17px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.nav-button { border: 1px solid #dfe7dc; border-radius: 8px; padding: 8px 11px; background: transparent; color: #64756a; font: 10px 'DM Mono', monospace; cursor: pointer; }
+.nav-button.active, .nav-button:hover { border-color: #c9dc91; background: #eff6dc; color: #375332; }
+.products-shell { min-height: 100vh; background: #f7faf5; }
+.products-layout { width: min(1100px, calc(100% - 48px)); margin: 0 auto; padding: 48px 0 34px; }
+.products-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.products-heading h1, .product-form-card h2, .product-list-card h2 { margin: 8px 0 5px; color: #19352a; letter-spacing: -.05em; }
+.products-heading p:last-child { margin: 0; color: #849087; font-size: 12px; }
+.creator-count { display: grid; gap: 4px; min-width: 190px; border: 1px solid #dce7c0; border-radius: 12px; padding: 14px 16px; background: #f0f6df; color: #80915e; }
+.creator-count strong { color: #304b35; font-size: 16px; }
+.creator-count span { font: 9px 'DM Mono', monospace; }
+.products-grid { display: grid; grid-template-columns: 285px minmax(0, 1fr); gap: 20px; }
+.product-form-card, .product-list-card { border: 1px solid #e0e6dc; border-radius: 15px; background: #fbfcf9; box-shadow: 0 16px 45px #2944310c; }
+.product-form-card { align-self: start; padding: 24px; }
+.product-list-card { min-width: 0; padding: 24px 26px; }
+.product-form { display: grid; gap: 14px; margin-top: 20px; }
+.product-form label { display: grid; gap: 7px; color: #65736a; font-size: 10px; }
+.product-form input { border: 1px solid #dce5da; border-radius: 8px; padding: 11px; outline: 0; background: #fff; color: #2f4435; font-size: 12px; }
+.product-form input:focus { border-color: #a9c56d; box-shadow: 0 0 0 3px #eaf3d5; }
+.form-hint { margin: 20px 0 0; color: #98a39a; font-size: 10px; line-height: 1.5; }
+.product-list-heading { display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 1px solid #e7ebe4; padding-bottom: 17px; }
+.refresh-button { border: 0; background: transparent; color: #6a8062; font: 10px 'DM Mono', monospace; cursor: pointer; }
+.refresh-button:disabled { color: #b2beb3; }
+.product-list { display: grid; }
+.product-row { display: flex; align-items: center; gap: 13px; border-bottom: 1px solid #edf0eb; padding: 15px 0; }
+.product-row:last-child { border-bottom: 0; }
+.product-icon { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; background: #e9f2c9; color: #688b48; font-size: 20px; }
+.product-info { display: grid; gap: 4px; min-width: 0; flex: 1; }
+.product-info strong { color: #3e5545; font-size: 12px; overflow-wrap: anywhere; }
+.product-info span, .product-meta span { color: #9aa59c; font: 9px 'DM Mono', monospace; }
+.product-meta { display: grid; gap: 4px; text-align: right; }
+.product-meta strong { color: #365838; font-size: 12px; }
+.product-meta b { color: #657e4c; font-weight: 500; }
+.product-empty { padding: 42px 0; text-align: center; color: #89968d; font-size: 12px; }
 @media (max-width: 800px) {
   .auth-shell { display: block; }
   .auth-card { width: min(440px, calc(100% - 40px)); min-height: 100vh; }
@@ -111,4 +145,10 @@ button { cursor: pointer; }
   .composer { padding-left: 20px; }
   .chat-footer { padding-left: 20px; padding-right: 20px; }
   .user-strip { width: calc(100% - 24px); margin: 0 12px; }
+  .topbar-actions { gap: 4px; }
+  .logout-button { padding: 7px 8px; }
+  .products-layout { width: calc(100% - 24px); padding-top: 28px; }
+  .products-heading { display: block; }
+  .creator-count { margin-top: 18px; }
+  .products-grid { grid-template-columns: 1fr; }
 }

@@ -9,7 +9,7 @@ function initials(username) {
   return username.slice(0, 2).toUpperCase();
 }
 
-export default function Chat({ apiUrl, token, user, onLogout }) {
+export default function Chat({ apiUrl, token, user, onProducts, onLogout }) {
   const [messages, setMessages] = useState([]);
   const [text, setText] = useState('');
   const [status, setStatus] = useState('connecting');
@@ -72,7 +72,7 @@ export default function Chat({ apiUrl, token, user, onLogout }) {
       <header className="topbar">
         <div className="topbar-brand"><span className="mini-mark">EH</span><span>EcoHome <em>workspace</em></span></div>
         <div className="topbar-context"><span className="live-dot" /> Chat interno · canal general</div>
-        <button className="logout-button" onClick={onLogout}>Cerrar sesión</button>
+        <div className="topbar-actions"><button className="nav-button" onClick={onProducts}>Productos</button><button className="nav-button active" onClick={() => {}}>Chat</button><button className="logout-button" onClick={onLogout}>Cerrar sesión</button></div>
       </header>
       <section className="chat-layout">
         <aside className="chat-sidebar">

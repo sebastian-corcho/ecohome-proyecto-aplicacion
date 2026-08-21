@@ -1,0 +1,17 @@
+Consulta de verificación ejecutada el 2026-08-21 contra PostgreSQL del proyecto.
+
+Tablas públicas:
+messages
+products
+users
+
+FK verificadas:
+messages.user_id -> users.id, ON DELETE RESTRICT
+products.created_by -> users.id, ON DELETE RESTRICT
+
+Columnas verificadas:
+users: id bigint NOT NULL, username varchar NOT NULL, password_hash text NOT NULL, role varchar NOT NULL, created_at timestamptz NOT NULL
+messages: id bigint NOT NULL, user_id bigint NOT NULL, text text NOT NULL, created_at timestamptz NOT NULL
+products: id bigint NOT NULL, name varchar NOT NULL, price numeric NOT NULL, created_by bigint NOT NULL, created_at timestamptz NOT NULL
+
+La consulta devolvió 3 tablas y 2 relaciones FK. La migración no eliminó users ni messages.

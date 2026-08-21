@@ -7,7 +7,7 @@ const currentDir = path.dirname(currentFile);
 
 dotenv.config({ path: path.join(currentDir, '..', '.env') });
 
-const origins = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173,http://127.0.0.1:5173')
+const origins = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:5200,http://127.0.0.1:5200,http://localhost:5201,http://127.0.0.1:5201')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);

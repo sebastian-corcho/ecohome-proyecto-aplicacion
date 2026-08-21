@@ -14,6 +14,8 @@ import {
 } from './db.js';
 import { authRouter } from './routes/auth.js';
 import { messagesRouter } from './routes/messages.js';
+import { productsRouter } from './routes/products.js';
+import { usersRouter } from './routes/users.js';
 
 const app = express();
 const httpServer = http.createServer(app);
@@ -35,6 +37,8 @@ app.get('/health', (_req, res) => {
 
 app.use('/api/auth', authRouter);
 app.use('/api/messages', messagesRouter);
+app.use('/api/products', productsRouter);
+app.use('/api/users', usersRouter);
 
 app.use((error, _req, res, _next) => {
   console.error('[http] Error no controlado:', error);

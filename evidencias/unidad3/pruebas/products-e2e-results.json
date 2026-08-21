@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-08-21T23:10:13.497Z",
+  "baseUrl": "http://localhost:3000",
+  "prefix": "unidad3-1787353813497",
+  "status": "PASS",
+  "checks": {
+    "loginVentas": true,
+    "loginLogistica": true,
+    "createdByFromJwt": true,
+    "spoofIgnored": true,
+    "secondCreator": true,
+    "listIncludesBothCreators": true,
+    "initialStats": 20,
+    "counterIncreasedExactlyOne": {
+      "before": 20,
+      "after": 21
+    },
+    "rejectsWithoutJwt": true,
+    "rejectsInvalidProductData": true
+  },
+  "assertions": {
+    "loginVentas": true,
+    "loginLogistica": true,
+    "createdByFromJwt": true,
+    "spoofIgnored": true,
+    "secondCreator": true,
+    "listIncludesBothCreators": true,
+    "initialStats": true,
+    "counterIncreasedExactlyOne": true,
+    "rejectsWithoutJwt": true,
+    "rejectsInvalidProductData": true
+  }
+}
