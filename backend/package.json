@@ -8,7 +8,9 @@
     "start": "node src/server.js",
     "db:init": "node src/init-db.js",
     "test:e2e": "node scripts/e2e.mjs",
-    "test:products": "node scripts/products-e2e.mjs"
+    "test:products": "node scripts/final-api-tests.mjs",
+    "test:backend": "node scripts/final-api-tests.mjs",
+    "test:persistence": "node scripts/persistence-final.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

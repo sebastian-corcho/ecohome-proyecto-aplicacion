@@ -1,0 +1,52 @@
+# Validación de reproducibilidad sobre BD limpia
+
+Fecha de ejecución: 2026-08-27/28 (hora local del entorno)
+Base temporal: ecohome_clean_test_1787879970
+Conexión: PostgreSQL local; el valor de DATABASE_URL no se almacena aquí.
+Base de desarrollo: no modificada ni eliminada.
+
+## Procedimiento y resultados
+
+1. Creación de la base temporal aislada mediante PostgreSQL:
+   - comando equivalente: `CREATE DATABASE ecohome_clean_test_1787879970`
+   - exit code: 0
+
+2. Inicialización desde cero:
+   - `DATABASE_URL=<redactado> npm run db:init`
+   - resultado: `[db] esquema y migraciones listos`
+   - exit code: 0
+
+3. Seed académico idempotente:
+   - `DATABASE_URL=<redactado> npm run db:seed:demo`
+   - resultado: `[db:seed:demo] usuarios academicos idempotentes listos`
+   - exit code: 0
+
+4. Backend temporal:
+   - puerto aislado: 3102
+   - `DATABASE_URL=<redactado> PORT=3102 npm run start --prefix backend`
+   - resultado: backend y Socket.IO iniciados correctamente
+
+5. Test backend completo sobre la BD vacía ya inicializada y sembrada:
+   - `BASE_URL=http://localhost:3102 DATABASE_URL=<redactado> npm run test:backend`
+   - exit code: 0
+   - resultado: PASS
+   - comprobación relevante: historial inicial `[0, 0]`; luego 12 mensajes controlados; últimos 10 correctos y cronológicos
+
+6. Test de productos sobre la misma BD temporal:
+   - `BASE_URL=http://localhost:3102 DATABASE_URL=<redactado> npm run test:products`
+   - exit code: 0
+   - resultado: PASS
+
+7. Test de últimos 10 mensajes sobre la misma BD temporal:
+   - `BASE_URL=http://localhost:3102 DATABASE_URL=<redactado> npm run test:last10`
+   - exit code: 0
+   - resultado: PASS; 12 marcadores únicos, entrega exacta de los mensajes 03..12, orden cronológico verificado
+   - limpieza: el script eliminó exclusivamente los mensajes con el marcador de esa ejecución
+
+8. Cierre y eliminación de la base temporal:
+   - backend temporal detenido correctamente
+   - comando equivalente: `DROP DATABASE ecohome_clean_test_1787879970`
+   - exit code: 0
+   - confirmación: `DROPPED=ecohome_clean_test_1787879970`
+
+Conclusión: CLON LIMPIO / BD VACÍA -> INIT -> MIGRATIONS -> SEED -> TESTS PASS.

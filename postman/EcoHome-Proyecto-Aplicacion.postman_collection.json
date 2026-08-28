@@ -1,0 +1,167 @@
+{
+  "info": {
+    "name": "EcoHome · Proyecto de Aplicación",
+    "description": "Colección reproducible para demostrar autenticación, CRUD de productos, autorización, stats y Socket.IO HTTP complementario. Los tokens se obtienen durante la ejecución y no están versionados.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "productId", "value": "" },
+    { "key": "productCreatorId", "value": "" },
+    { "key": "foreignProductId", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "clienteToken", "value": "" },
+    { "key": "ventasToken", "value": "" },
+    { "key": "signupToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 · Auth",
+      "item": [
+        {
+          "name": "Signup público · rol siempre cliente",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"postman_{{$timestamp}}\",\n  \"password\": \"PostmanDemo2026!\",\n  \"role\": \"admin\"\n}" },
+            "url": "{{baseUrl}}/api/auth/signup"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "const body = pm.response.json();",
+            "pm.test('Signup responde 201', () => pm.response.to.have.status(201));",
+            "pm.test('El rol público es cliente', () => pm.expect(body.user.role).to.eql('cliente'));",
+            "pm.test('No devuelve password_hash', () => pm.expect(body.user.password_hash).to.be.undefined);",
+            "pm.collectionVariables.set('signupToken', body.token);"
+          ] } }]
+        },
+        {
+          "name": "Login admin demo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"AdminDemo2026!\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "const body = pm.response.json();",
+            "pm.test('Login admin responde 200', () => pm.response.to.have.status(200));",
+            "pm.collectionVariables.set('adminToken', body.token);"
+          ] } }]
+        },
+        {
+          "name": "Login cliente demo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"cliente\",\n  \"password\": \"ClienteDemo2026!\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "const body = pm.response.json();",
+            "pm.test('Login cliente responde 200', () => pm.response.to.have.status(200));",
+            "pm.collectionVariables.set('clienteToken', body.token);"
+          ] } }]
+        },
+        {
+          "name": "Login ventas · usuario ajeno",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"ventas\",\n  \"password\": \"ventas123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "event": [{ "listen": "test", "script": { "exec": [
+            "const body = pm.response.json();",
+            "pm.test('Login ventas responde 200', () => pm.response.to.have.status(200));",
+            "pm.collectionVariables.set('ventasToken', body.token);"
+          ] } }]
+        },
+        {
+          "name": "Auth me",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{clienteToken}}" }], "url": "{{baseUrl}}/api/auth/me" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Auth me responde 200', () => pm.response.to.have.status(200));", "pm.test('Usuario correcto', () => pm.expect(pm.response.json().user.username).to.eql('cliente'));" ] } }]
+        },
+        {
+          "name": "Login con password incorrecto",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"cliente\",\n  \"password\": \"incorrecta\"\n}" }, "url": "{{baseUrl}}/api/auth/login" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Password incorrecto responde 401', () => pm.response.to.have.status(401));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "02 · Products y autorización",
+      "item": [
+        {
+          "name": "Listar productos",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{clienteToken}}" }], "url": "{{baseUrl}}/api/products" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Lista responde 200', () => pm.response.to.have.status(200));", "pm.test('Incluye arreglo products', () => pm.expect(pm.response.json().products).to.be.an('array'));" ] } }]
+        },
+        {
+          "name": "Crear producto · created_by desde token",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{clienteToken}}" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman producto {{$timestamp}}\",\n  \"price\": \"1200.50\",\n  \"created_by\": 999999\n}" }, "url": "{{baseUrl}}/api/products" },
+          "event": [{ "listen": "test", "script": { "exec": ["const body = pm.response.json();", "pm.test('Crear responde 201', () => pm.response.to.have.status(201));", "pm.test('Tiene creator_username', () => pm.expect(body.product.creator_username).to.eql('cliente'));", "pm.collectionVariables.set('productId', body.product.id);", "pm.collectionVariables.set('productCreatorId', body.product.created_by);"] } }]
+        },
+        {
+          "name": "Producto por id",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{clienteToken}}" }], "url": "{{baseUrl}}/api/products/{{productId}}" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Detalle responde 200', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "Actualizar producto propio",
+          "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{clienteToken}}" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman producto actualizado\",\n  \"price\": \"1300.75\"\n}" }, "url": "{{baseUrl}}/api/products/{{productId}}" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Update propio responde 200', () => pm.response.to.have.status(200));", "pm.test('created_by no cambia', () => pm.expect(String(pm.response.json().product.created_by)).to.eql(String(pm.collectionVariables.get('productCreatorId'))));" ] } }]
+        },
+        {
+          "name": "Crear producto para caso ajeno",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{ventasToken}}" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman producto ajeno {{$timestamp}}\",\n  \"price\": 45\n}" }, "url": "{{baseUrl}}/api/products" },
+          "event": [{ "listen": "test", "script": { "exec": ["const body = pm.response.json();", "pm.test('Producto ajeno creado', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('foreignProductId', body.product.id);"] } }]
+        },
+        {
+          "name": "Modificar producto ajeno · 403",
+          "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{clienteToken}}" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"No autorizado\",\n  \"price\": 1\n}" }, "url": "{{baseUrl}}/api/products/{{foreignProductId}}" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Modificar ajeno responde 403', () => pm.response.to.have.status(403));"] } }]
+        },
+        {
+          "name": "Administrar producto ajeno como admin",
+          "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{adminToken}}" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman admin actualizado\",\n  \"price\": 50\n}" }, "url": "{{baseUrl}}/api/products/{{foreignProductId}}" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Admin puede actualizar', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "Eliminar producto propio",
+          "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{clienteToken}}" }], "url": "{{baseUrl}}/api/products/{{productId}}" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Delete propio responde 204', () => pm.response.to.have.status(204));"] } }]
+        },
+        {
+          "name": "Eliminar producto como admin",
+          "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }], "url": "{{baseUrl}}/api/products/{{foreignProductId}}" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Admin puede eliminar', () => pm.response.to.have.status(204));"] } }]
+        },
+        {
+          "name": "Stats del usuario",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{clienteToken}}" }], "url": "{{baseUrl}}/api/users/me/stats" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Stats responde 200', () => pm.response.to.have.status(200));", "pm.test('product_count es entero', () => pm.expect(pm.response.json().product_count).to.be.a('number'));" ] } }]
+        },
+        {
+          "name": "Entrada inválida",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{clienteToken}}" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"\",\n  \"price\": -1\n}" }, "url": "{{baseUrl}}/api/products" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Entrada inválida responde 400', () => pm.response.to.have.status(400));"] } }]
+        },
+        {
+          "name": "Ruta protegida sin token",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Sin token responde 401', () => pm.response.to.have.status(401));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "03 · Mensajes HTTP",
+      "item": [
+        {
+          "name": "Historial persistido últimos 10",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{clienteToken}}" }], "url": "{{baseUrl}}/api/messages?limit=10" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Historial responde 200', () => pm.response.to.have.status(200));", "pm.test('Como máximo devuelve 10', () => pm.expect(pm.response.json().messages.length).to.be.at.most(10));" ] } }]
+        }
+      ]
+    }
+  ]
+}

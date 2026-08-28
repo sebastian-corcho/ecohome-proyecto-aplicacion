@@ -1,8 +1,10 @@
 import { io } from 'socket.io-client';
+import { pool, query } from '../src/db.js';
 
 const baseUrl = process.env.BASE_URL || 'http://localhost:3000';
+const runMarker = `last10-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 const markerMessages = Array.from({ length: 12 }, (_, index) => (
-  `Validación últimos 10 · mensaje ${String(index + 1).padStart(2, '0')}`
+  `Validación últimos 10 · ${runMarker} · mensaje ${String(index + 1).padStart(2, '0')}`
 ));
 
 async function request(url, options = {}) {
@@ -41,48 +43,60 @@ function send(socket, text) {
 }
 
 async function main() {
-  const auth = await request(`${baseUrl}/api/auth/login`, {
-    method: 'POST',
-    body: JSON.stringify({ username: 'ventas', password: 'ventas123' }),
-  });
-  const first = connect(auth.token);
-  await first.connected;
-  await first.history;
+  let first;
+  let second;
+  try {
+    const auth = await request(`${baseUrl}/api/auth/login`, {
+      method: 'POST',
+      body: JSON.stringify({ username: 'ventas', password: 'ventas123' }),
+    });
+    first = connect(auth.token);
+    await first.connected;
+    await first.history;
 
-  for (const marker of markerMessages) await send(first.socket, marker);
-  first.socket.close();
+    for (const marker of markerMessages) await send(first.socket, marker);
+    first.socket.close();
+    first = undefined;
 
-  const second = connect(auth.token);
-  await second.connected;
-  const history = await second.history;
-  second.socket.close();
+    second = connect(auth.token);
+    await second.connected;
+    const history = await second.history;
+    second.socket.close();
+    second = undefined;
 
-  const expected = markerMessages.slice(-10);
-  const actual = history.map((message) => message.text);
-  const chronological = history.every((message, index) => index === 0 || (
-    Number(history[index - 1].id) < Number(message.id)
-    && new Date(history[index - 1].created_at) <= new Date(message.created_at)
-  ));
-  const result = {
-    timestamp: new Date().toISOString(),
-    baseUrl,
-    messagesInsertedForControlledTest: markerMessages.length,
-    exactInitialMessagesDelivered: history.length,
-    expected,
-    actual,
-    twoOldestExcluded: !actual.includes(markerMessages[0]) && !actual.includes(markerMessages[1]),
-    chronological,
-    assertions: {
-      atLeastTwelveStoredForControlledTest: markerMessages.length >= 12,
-      exactlyTenInitialMessages: history.length === 10,
-      latestTenOnly: JSON.stringify(actual) === JSON.stringify(expected),
+    const expected = markerMessages.slice(-10);
+    const actual = history.map((message) => message.text);
+    const chronological = history.every((message, index) => index === 0 || (
+      Number(history[index - 1].id) < Number(message.id)
+      && new Date(history[index - 1].created_at) <= new Date(message.created_at)
+    ));
+    const result = {
+      timestamp: new Date().toISOString(),
+      baseUrl,
+      runMarker,
+      messagesInsertedForControlledTest: markerMessages.length,
+      exactInitialMessagesDelivered: history.length,
+      expected,
+      actual,
       twoOldestExcluded: !actual.includes(markerMessages[0]) && !actual.includes(markerMessages[1]),
-      naturalChronologicalOrder: chronological,
-    },
-  };
-  console.log(JSON.stringify(result, null, 2));
-  if (Object.values(result.assertions).some((value) => value !== true)) {
-    throw new Error('Falló la validación de los últimos 10 mensajes');
+      chronological,
+      assertions: {
+        atLeastTwelveStoredForControlledTest: markerMessages.length >= 12,
+        exactlyTenInitialMessages: history.length === 10,
+        latestTenOnly: JSON.stringify(actual) === JSON.stringify(expected),
+        twoOldestExcluded: !actual.includes(markerMessages[0]) && !actual.includes(markerMessages[1]),
+        naturalChronologicalOrder: chronological,
+      },
+    };
+    console.log(JSON.stringify(result, null, 2));
+    if (Object.values(result.assertions).some((value) => value !== true)) {
+      throw new Error('Falló la validación de los últimos 10 mensajes');
+    }
+  } finally {
+    first?.socket.close();
+    second?.socket.close();
+    await query('DELETE FROM messages WHERE text LIKE $1', [`Validación últimos 10 · ${runMarker} ·%`]);
+    await pool.end();
   }
 }
 

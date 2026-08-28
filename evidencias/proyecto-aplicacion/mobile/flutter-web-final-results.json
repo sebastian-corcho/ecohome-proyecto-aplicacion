@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-08-27T21:34:12.665Z",
+  "appUrl": "http://localhost:5201",
+  "status": "PASS",
+  "screenshots": [
+    "01-flutter-web-login.png",
+    "02-flutter-web-catalogo-creador-contador.png",
+    "03-flutter-web-producto-contador-despues.png",
+    "04-flutter-web-chat.png"
+  ],
+  "assertions": {
+    "loginCatalogCreator": true,
+    "createAndCounter": true,
+    "chatHistoryAndRealtime": true
+  },
+  "countBefore": 29,
+  "countAfter": 30
+}

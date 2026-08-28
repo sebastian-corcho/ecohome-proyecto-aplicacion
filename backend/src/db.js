@@ -9,8 +9,8 @@ const { Pool } = pg;
 export const pool = new Pool({ connectionString: config.databaseUrl });
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
-const schemaPath = path.join(currentDir, '..', 'db', 'schema.sql');
-const migrationsDir = path.join(currentDir, '..', 'db', 'migrations');
+const schemaPath = path.join(currentDir, '..', '..', 'db', 'schema.sql');
+const migrationsDir = path.join(currentDir, '..', '..', 'db', 'migrations');
 
 export function query(text, params) {
   return pool.query(text, params);
@@ -28,14 +28,16 @@ async function applyMigrations() {
 }
 
 const demoUsers = [
+  { username: 'admin', password: 'AdminDemo2026!', role: 'admin' },
+  { username: 'cliente', password: 'ClienteDemo2026!', role: 'cliente' },
   { username: 'ventas', password: 'ventas123', role: 'ventas' },
   { username: 'logistica', password: 'logistica123', role: 'logistica' },
   { username: 'soporte', password: 'soporte123', role: 'soporte' },
 ];
 
-async function ensureDemoUsers() {
+export async function seedDemoUsers() {
   for (const demoUser of demoUsers) {
-    const passwordHash = await bcrypt.hash(demoUser.password, 10);
+    const passwordHash = await bcrypt.hash(demoUser.password, 12);
     await query(
       `INSERT INTO users (username, password_hash, role)
        VALUES ($1, $2, $3)
@@ -45,7 +47,7 @@ async function ensureDemoUsers() {
   }
 }
 
-export async function initializeDatabase({ retries = 30 } = {}) {
+export async function initializeDatabase({ retries = 30, seedDemo = false } = {}) {
   let lastError;
 
   for (let attempt = 1; attempt <= retries; attempt += 1) {
@@ -54,7 +56,7 @@ export async function initializeDatabase({ retries = 30 } = {}) {
       const schema = await fs.readFile(schemaPath, 'utf8');
       await query(schema);
       await applyMigrations();
-      await ensureDemoUsers();
+      if (seedDemo) await seedDemoUsers();
       return;
     } catch (error) {
       lastError = error;
@@ -149,6 +151,47 @@ export async function insertProduct({ name, price, createdBy }) {
     [product.id],
   );
   return productRow(enrichedRows[0]);
+}
+
+export async function getProductById(id) {
+  const { rows } = await query(
+    `SELECT p.id, p.name, p.price, p.created_by, u.username AS creator_username, p.created_at
+     FROM products AS p
+     INNER JOIN users AS u ON u.id = p.created_by
+     WHERE p.id = $1`,
+    [id],
+  );
+  return rows[0] ? productRow(rows[0]) : null;
+}
+
+export async function updateProduct(id, { name, price }) {
+  const { rows } = await query(
+    `UPDATE products
+     SET name = $1, price = $2
+     WHERE id = $3
+     RETURNING id`,
+    [name, price, id],
+  );
+  if (!rows[0]) return null;
+  return getProductById(id);
+}
+
+export async function deleteProduct(id) {
+  const { rows } = await query(
+    'DELETE FROM products WHERE id = $1 RETURNING id',
+    [id],
+  );
+  return Boolean(rows[0]);
+}
+
+export async function createUser({ username, passwordHash, role }) {
+  const { rows } = await query(
+    `INSERT INTO users (username, password_hash, role)
+     VALUES ($1, $2, $3)
+     RETURNING id, username, role`,
+    [username, passwordHash, role],
+  );
+  return rows[0];
 }
 
 export async function getUserProductStats(userId) {

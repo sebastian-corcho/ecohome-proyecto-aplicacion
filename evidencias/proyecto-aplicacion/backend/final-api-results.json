@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-08-28T01:23:10.036Z",
+  "baseUrl": "http://localhost:3000",
+  "prefix": "final-1787880190036",
+  "status": "PASS",
+  "checks": {
+    "signup": true,
+    "signupDuplicate409": true,
+    "signupValidation400": true,
+    "login": true,
+    "loginWrongPassword401": true,
+    "jwtProtectedRoutes": true,
+    "createUsesJwtAndJoin": true,
+    "statsIncrease": {
+      "before": 0,
+      "after": 1
+    },
+    "productsReadAndStatusCodes": true,
+    "productValidation400": true,
+    "foreignClientForbidden403": true,
+    "ownerAndAdminUpdate": true,
+    "deleteOwnerAdminAndStats": true,
+    "chatInitialHistoryMax10": [
+      10,
+      10
+    ],
+    "chatJwtHistoryBroadcastPersistence": true,
+    "chatInvalidJwt": "No autorizado: JWT invalido o ausente"
+  },
+  "assertions": {
+    "signup": true,
+    "signupDuplicate409": true,
+    "signupValidation400": true,
+    "login": true,
+    "loginWrongPassword401": true,
+    "jwtProtectedRoutes": true,
+    "createUsesJwtAndJoin": true,
+    "statsIncrease": true,
+    "productsReadAndStatusCodes": true,
+    "productValidation400": true,
+    "foreignClientForbidden403": true,
+    "ownerAndAdminUpdate": true,
+    "deleteOwnerAdminAndStats": true,
+    "chatInitialHistoryMax10": true,
+    "chatJwtHistoryBroadcastPersistence": true,
+    "chatInvalidJwt": true
+  }
+}

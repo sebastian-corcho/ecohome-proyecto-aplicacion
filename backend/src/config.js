@@ -12,10 +12,16 @@ const origins = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173,http://12
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+const jwtSecret = process.env.JWT_SECRET;
+
+if (!jwtSecret || jwtSecret.length < 32) {
+  throw new Error('JWT_SECRET debe existir en el entorno y tener al menos 32 caracteres');
+}
+
 export const config = {
   port: Number(process.env.PORT || 3000),
   databaseUrl: process.env.DATABASE_URL || 'postgresql://ecohome:ecohome_dev@localhost:5432/ecohome',
-  jwtSecret: process.env.JWT_SECRET || 'ecohome-unidad-2-local-secret',
+  jwtSecret,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '8h',
   frontendOrigins: origins,
 };

@@ -1,0 +1,43 @@
+
+> ecohome-store-proyecto-aplicacion@1.0.0 test:last10
+> node backend/scripts/validate-last-ten.mjs
+
+{
+  "timestamp": "2026-08-28T00:35:01.331Z",
+  "baseUrl": "http://localhost:3000",
+  "messagesInsertedForControlledTest": 12,
+  "exactInitialMessagesDelivered": 10,
+  "expected": [
+    "Validación últimos 10 · mensaje 03",
+    "Validación últimos 10 · mensaje 04",
+    "Validación últimos 10 · mensaje 05",
+    "Validación últimos 10 · mensaje 06",
+    "Validación últimos 10 · mensaje 07",
+    "Validación últimos 10 · mensaje 08",
+    "Validación últimos 10 · mensaje 09",
+    "Validación últimos 10 · mensaje 10",
+    "Validación últimos 10 · mensaje 11",
+    "Validación últimos 10 · mensaje 12"
+  ],
+  "actual": [
+    "Validación últimos 10 · mensaje 03",
+    "Validación últimos 10 · mensaje 04",
+    "Validación últimos 10 · mensaje 05",
+    "Validación últimos 10 · mensaje 06",
+    "Validación últimos 10 · mensaje 07",
+    "Validación últimos 10 · mensaje 08",
+    "Validación últimos 10 · mensaje 09",
+    "Validación últimos 10 · mensaje 10",
+    "Validación últimos 10 · mensaje 11",
+    "Validación últimos 10 · mensaje 12"
+  ],
+  "twoOldestExcluded": true,
+  "chronological": true,
+  "assertions": {
+    "atLeastTwelveStoredForControlledTest": true,
+    "exactlyTenInitialMessages": true,
+    "latestTenOnly": true,
+    "twoOldestExcluded": true,
+    "naturalChronologicalOrder": true
+  }
+}

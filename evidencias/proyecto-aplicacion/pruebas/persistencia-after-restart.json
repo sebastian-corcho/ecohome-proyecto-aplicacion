@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-08-28T01:18:42.430Z",
+  "baseUrl": "http://localhost:3000",
+  "restartUrl": "http://localhost:3001",
+  "status": "PASS",
+  "procedure": "Producto y mensaje creados contra PostgreSQL, backend detenido y reiniciado en otro proceso, mismos datos consultados despues del reinicio.",
+  "product": {
+    "id": "56",
+    "name": "persistencia-final-1787879922430-producto",
+    "creator_username": "cliente"
+  },
+  "message": {
+    "text": "persistencia-final-1787879922430-mensaje persistido",
+    "foundInApi": true,
+    "foundInSocketHistory": true
+  },
+  "backendRestart": {
+    "stoppedAndStarted": true,
+    "logs": [
+      "[http] EcoHome API escuchando en http://localhost:3001",
+      "[socket] Socket.IO integrado en http://localhost:3001",
+      "[server] SIGTERM: cerrando servidor",
+      "[http] EcoHome API escuchando en http://localhost:3001",
+      "[socket] Socket.IO integrado en http://localhost:3001",
+      "[socket] usuario conectado: cliente (socket -mS05ZMyBsjPq-xOAAAB)",
+      "[socket] historial enviado a cliente: 10 mensaje(s)"
+    ]
+  },
+  "assertions": {
+    "productAfterRestart": true,
+    "messageInDatabaseAfterRestart": true,
+    "messageInSocketHistoryAfterRestart": true
+  }
+}

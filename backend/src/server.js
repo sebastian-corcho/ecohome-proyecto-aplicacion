@@ -83,6 +83,7 @@ io.on('connection', async (socket) => {
     const text = typeof payload?.text === 'string' ? payload.text.trim() : '';
 
     if (text.length < 1 || text.length > 1000) {
+      socket.emit('chat-error', { error: 'El mensaje debe tener entre 1 y 1000 caracteres' });
       return acknowledgement?.({ ok: false, error: 'El mensaje debe tener entre 1 y 1000 caracteres' });
     }
 
@@ -94,6 +95,7 @@ io.on('connection', async (socket) => {
       return acknowledgement?.({ ok: true, messageId: message.id });
     } catch (error) {
       console.error('[socket] no se pudo persistir el mensaje:', error);
+      socket.emit('chat-error', { error: 'No se pudo guardar el mensaje' });
       return acknowledgement?.({ ok: false, error: 'No se pudo guardar el mensaje' });
     }
   });
@@ -104,7 +106,7 @@ io.on('connection', async (socket) => {
 });
 
 async function start() {
-  await initializeDatabase();
+  await initializeDatabase({ seedDemo: false });
   httpServer.listen(config.port, () => {
     console.log(`[http] EcoHome API escuchando en http://localhost:${config.port}`);
     console.log(`[socket] Socket.IO integrado en http://localhost:${config.port}`);

@@ -1,8 +1,8 @@
 import { initializeDatabase, pool } from './db.js';
 
 try {
-  await initializeDatabase();
-  console.log('[db] esquema y usuarios demo listos');
+  await initializeDatabase({ seedDemo: false });
+  console.log('[db] esquema y migraciones listos');
 } finally {
   await pool.end();
 }

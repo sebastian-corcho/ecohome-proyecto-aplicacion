@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-08-27T21:34:57.614Z",
+  "appUrl": "http://localhost:5173",
+  "status": "PASS",
+  "screenshots": [
+    "01-login.png",
+    "02-signup.png",
+    "03-catalogo-contador-antes.png",
+    "04-producto-creado-contador-despues.png",
+    "05-producto-editado.png",
+    "06-producto-eliminado.png",
+    "07-chat-historial.png",
+    "08-chat-tiempo-real-envia.png",
+    "09-chat-tiempo-real-recibe.png",
+    "10-chat-historial-reconexion.png"
+  ],
+  "assertions": {
+    "login": true,
+    "catalogCreatorVisible": true,
+    "createAndCounter": true,
+    "editConfirmed": true,
+    "deleteConfirmed": true,
+    "chatConnected": true,
+    "realtimeBroadcast": true,
+    "historyAfterReconnect": true
+  },
+  "countBefore": 0,
+  "countAfterCreate": 1,
+  "countAfterDelete": 0,
+  "initialHistoryCount": 10,
+  "historyAfterReloadCount": 10
+}
